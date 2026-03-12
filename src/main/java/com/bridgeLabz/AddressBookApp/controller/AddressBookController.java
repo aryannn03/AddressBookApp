@@ -17,4 +17,10 @@ public class AddressBookController {
     public ContactPerson createContact(@RequestBody AddressBookDTO dto){
         return service.addContact(dto);
     }
+    @PutMapping("/edit/{name}")
+    public ContactPerson editContact(@PathVariable String name,
+                                     @RequestBody AddressBookDTO dto){
+
+        return service.editContact(name, dto);
+    }
 }

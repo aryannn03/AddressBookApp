@@ -27,4 +27,8 @@ public class AddressBookService {
 
         return person;
     }
+    public ContactPerson editContact(String name, AddressBookDTO dto){
+
+        return addressBook.editContact(name, dto);
+    }
 }
