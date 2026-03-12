@@ -36,4 +36,16 @@ public class AddressBook {
 
         return null;
     }
+    public boolean deleteContact(String firstName) {
+
+        for (ContactPerson person : contacts) {
+
+            if (person.getFirstName().equals(firstName)) {
+                contacts.remove(person);
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

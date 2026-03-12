@@ -23,4 +23,15 @@ public class AddressBookController {
 
         return service.editContact(name, dto);
     }
+    @DeleteMapping("/delete/{name}")
+    public String deleteContact(@PathVariable String name){
+
+        boolean deleted = service.deleteContact(name);
+
+        if(deleted){
+            return "Contact deleted successfully";
+        }else{
+            return "Contact not found";
+        }
+    }
 }

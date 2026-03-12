@@ -31,4 +31,7 @@ public class AddressBookService {
 
         return addressBook.editContact(name, dto);
     }
+    public boolean deleteContact(String name) {
+        return addressBook.deleteContact(name);
+    }
 }
