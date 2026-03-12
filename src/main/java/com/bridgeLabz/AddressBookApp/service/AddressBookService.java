@@ -1,20 +1,18 @@
 package com.bridgeLabz.AddressBookApp.service;
 
 import com.bridgeLabz.AddressBookApp.dto.AddressBookDTO;
-import com.bridgeLabz.AddressBookApp.entity.AddressBookEntity;
-import com.bridgeLabz.AddressBookApp.repository.AddressBookRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.bridgeLabz.AddressBookApp.entity.AddressBook;
+import com.bridgeLabz.AddressBookApp.entity.ContactPerson;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AddressBookService {
 
-    @Autowired
-    AddressBookRepository repository;
+    AddressBook addressBook = new AddressBook();
 
-    public AddressBookEntity addContact(AddressBookDTO dto){
+    public ContactPerson addContact(AddressBookDTO dto){
 
-        AddressBookEntity entity = new AddressBookEntity(
+        ContactPerson person = new ContactPerson(
                 dto.firstName,
                 dto.lastName,
                 dto.address,
@@ -25,6 +23,8 @@ public class AddressBookService {
                 dto.email
         );
 
-        return repository.save(entity);
+        addressBook.addContact(person);
+
+        return person;
     }
 }
